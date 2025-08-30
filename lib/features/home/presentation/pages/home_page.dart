@@ -8,6 +8,7 @@ import '../../../../shared/widgets/restaurant_card.dart';
 import '../../../../shared/widgets/shared_top_bar.dart';
 import '../../../../shared/widgets/search_overlay.dart';
 import '../../../../shared/widgets/promotion_banner.dart';
+import '../../../../shared/widgets/peak_hour_info.dart';
 import '../../../city_selection/city_selection_screen.dart';
 
 class HomePage extends ConsumerStatefulWidget {
@@ -78,6 +79,11 @@ class _HomePageState extends ConsumerState<HomePage> {
                 ],
               ),
             ),
+          ),
+
+          // Peak Hour Information
+          const SliverToBoxAdapter(
+            child: PeakHourInfo(),
           ),
 
           // Quick Actions (similar to NeoTaste)

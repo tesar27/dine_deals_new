@@ -80,7 +80,7 @@ class RestaurantCard extends StatelessWidget {
                     ),
                   ),
 
-                // Delivery Time Badge
+                // Delivery Time Badge  
                 Positioned(
                   top: 12,
                   right: 12,
@@ -90,11 +90,13 @@ class RestaurantCard extends StatelessWidget {
                       vertical: 4,
                     ),
                     decoration: BoxDecoration(
-                      color: Colors.black.withOpacity(0.7),
+                      color: restaurant.isCurrentlyOpen 
+                        ? Colors.black.withOpacity(0.7)
+                        : Colors.red.withOpacity(0.8),
                       borderRadius: BorderRadius.circular(6),
                     ),
                     child: Text(
-                      restaurant.deliveryTime,
+                      restaurant.dynamicDeliveryTime,
                       style: Theme.of(context).textTheme.labelSmall?.copyWith(
                         color: Colors.white,
                         fontWeight: FontWeight.w500,

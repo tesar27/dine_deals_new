@@ -84,6 +84,66 @@ extension RestaurantStatus on Restaurant {
   Color get statusColor {
     return isCurrentlyOpen ? Colors.green : Colors.red;
   }
+
+  /// Get dynamic delivery time based on current conditions
+  String get dynamicDeliveryTime {
+    if (!isCurrentlyOpen) {
+      return 'Closed';
+    }
+
+    // In a real app, this would use actual user location for distance calculation
+    final now = DateTime.now();
+    final hour = now.hour;
+    
+    // Base time varies by category
+    int baseTime = _getCategoryBaseTime(category);
+    
+    // Peak hour adjustment
+    double peakMultiplier = 1.0;
+    if ((hour >= 11 && hour <= 14) || (hour >= 18 && hour <= 21)) {
+      peakMultiplier = 1.3; // 30% longer during peak hours
+    }
+    
+    // Rating-based adjustment (popular restaurants might be busier)
+    double ratingMultiplier = rating >= 4.5 ? 1.2 : 1.0;
+    
+    // Calculate final time
+    int finalTime = (baseTime * peakMultiplier * ratingMultiplier).round();
+    
+    // Create range
+    int minTime = (finalTime * 0.9).round();
+    int maxTime = (finalTime * 1.1).round();
+    
+    // Ensure minimums
+    minTime = minTime < 15 ? 15 : minTime;
+    maxTime = maxTime < 20 ? 20 : maxTime;
+    
+    return '$minTime-$maxTime min';
+  }
+
+  /// Get base delivery time by category
+  int _getCategoryBaseTime(String category) {
+    switch (category.toLowerCase()) {
+      case 'fast food':
+      case 'pizza':
+        return 20;
+      case 'asian':
+      case 'chinese':
+      case 'thai':
+        return 30;
+      case 'fine dining':
+      case 'swiss':
+        return 45;
+      case 'coffee':
+      case 'cafe':
+        return 15;
+      case 'burger':
+      case 'sandwich':
+        return 25;
+      default:
+        return 30;
+    }
+  }
 }
 
 @freezed
