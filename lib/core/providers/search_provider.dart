@@ -7,12 +7,14 @@ class SearchState {
   final List<Restaurant> results;
   final bool isLoading;
   final bool isSearching;
+  final List<String> filters;
 
   const SearchState({
     this.query = '',
     this.results = const [],
     this.isLoading = false,
     this.isSearching = false,
+    this.filters = const [],
   });
 
   SearchState copyWith({
@@ -20,12 +22,14 @@ class SearchState {
     List<Restaurant>? results,
     bool? isLoading,
     bool? isSearching,
+    List<String>? filters,
   }) {
     return SearchState(
       query: query ?? this.query,
       results: results ?? this.results,
       isLoading: isLoading ?? this.isLoading,
       isSearching: isSearching ?? this.isSearching,
+      filters: filters ?? this.filters,
     );
   }
 }
@@ -56,8 +60,7 @@ class SearchNotifier extends StateNotifier<SearchState> {
     // Simulate search delay
     Future.delayed(const Duration(seconds: 1), () {
       final allRestaurants = MockDataService.getMockRestaurants();
-      final results =
-          allRestaurants.where((restaurant) {
+      var results = allRestaurants.where((restaurant) {
             return restaurant.name.toLowerCase().contains(
                   query.toLowerCase(),
                 ) ||
@@ -72,8 +75,62 @@ class SearchNotifier extends StateNotifier<SearchState> {
                 );
           }).toList();
 
+      // Apply filters
+      results = _applyFilters(results);
+      
       state = state.copyWith(results: results, isLoading: false);
     });
+  }
+
+  void toggleFilter(String filter) {
+    final currentFilters = List<String>.from(state.filters);
+    if (currentFilters.contains(filter)) {
+      currentFilters.remove(filter);
+    } else {
+      currentFilters.add(filter);
+    }
+    
+    state = state.copyWith(filters: currentFilters);
+    
+    // Re-search with new filters
+    if (state.query.isNotEmpty) {
+      _performSearch(state.query);
+    }
+  }
+
+  List<Restaurant> _applyFilters(List<Restaurant> restaurants) {
+    var filtered = restaurants;
+    
+    for (final filter in state.filters) {
+      switch (filter) {
+        case 'open':
+          filtered = filtered.where((r) => r.isCurrentlyOpen).toList();
+          break;
+        case 'fast':
+          // Fast delivery: less than 30 minutes
+          filtered = filtered.where((r) {
+            final timeStr = r.dynamicDeliveryTime;
+            final match = RegExp(r'(\d+)-(\d+)').firstMatch(timeStr);
+            if (match != null) {
+              final maxTime = int.parse(match.group(2) ?? '60');
+              return maxTime <= 30;
+            }
+            return false;
+          }).toList();
+          break;
+        case 'rated':
+          filtered = filtered.where((r) => r.rating >= 4.5).toList();
+          break;
+        case 'free':
+          filtered = filtered.where((r) => r.deliveryFee == 0.0).toList();
+          break;
+        case 'promoted':
+          filtered = filtered.where((r) => r.isPromoted).toList();
+          break;
+      }
+    }
+    
+    return filtered;
   }
 }
 

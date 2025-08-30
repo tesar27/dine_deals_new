@@ -85,6 +85,27 @@ class _SearchOverlayState extends ConsumerState<SearchOverlay> {
               ),
             ),
 
+            // Quick Filter Chips
+            if (searchState.query.isNotEmpty)
+              Container(
+                height: 60,
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                child: ListView(
+                  scrollDirection: Axis.horizontal,
+                  children: [
+                    _buildFilterChip('Open Now', Icons.access_time, searchState.filters.contains('open')),
+                    const SizedBox(width: 8),
+                    _buildFilterChip('Fast Delivery', Icons.speed, searchState.filters.contains('fast')),
+                    const SizedBox(width: 8),
+                    _buildFilterChip('High Rated', Icons.star, searchState.filters.contains('rated')),
+                    const SizedBox(width: 8),
+                    _buildFilterChip('Free Delivery', Icons.local_shipping, searchState.filters.contains('free')),
+                    const SizedBox(width: 8),
+                    _buildFilterChip('Promoted', Icons.local_fire_department, searchState.filters.contains('promoted')),
+                  ],
+                ),
+              ),
+
             // Content
             Expanded(
               child:
@@ -175,6 +196,38 @@ class _SearchOverlayState extends ConsumerState<SearchOverlay> {
           child: RestaurantCard(restaurant: restaurant),
         );
       },
+    );
+  }
+
+  Widget _buildFilterChip(String label, IconData icon, bool isSelected) {
+    return FilterChip(
+      label: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 16),
+          const SizedBox(width: 4),
+          Text(label),
+        ],
+      ),
+      selected: isSelected,
+      onSelected: (selected) {
+        final filterKey = label.toLowerCase().replaceAll(' ', '').replaceAll('delivery', '');
+        final actualKey = filterKey == 'opennow' ? 'open' 
+          : filterKey == 'fastdelivery' ? 'fast'
+          : filterKey == 'highrated' ? 'rated'
+          : filterKey == 'free' ? 'free'
+          : 'promoted';
+        ref.read(searchProvider.notifier).toggleFilter(actualKey);
+      },
+      backgroundColor: Theme.of(context).colorScheme.surface,
+      selectedColor: Theme.of(context).colorScheme.primary.withOpacity(0.15),
+      checkmarkColor: Theme.of(context).colorScheme.primary,
+      labelStyle: TextStyle(
+        color: isSelected 
+          ? Theme.of(context).colorScheme.primary
+          : Theme.of(context).colorScheme.onSurface,
+        fontSize: 12,
+      ),
     );
   }
 }
