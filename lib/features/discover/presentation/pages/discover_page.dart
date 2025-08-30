@@ -23,12 +23,14 @@ class DiscoverPage extends ConsumerStatefulWidget {
 
 class _DiscoverPageState extends ConsumerState<DiscoverPage> {
   final ScrollController _scrollController = ScrollController();
+  final MapController _mapController = MapController();
   bool _isFilterApplied = false;
   bool _isMapView = true; // Default to map view for NeoTaste style
 
   @override
   void dispose() {
     _scrollController.dispose();
+    _mapController.dispose();
     super.dispose();
   }
 
@@ -49,10 +51,32 @@ class _DiscoverPageState extends ConsumerState<DiscoverPage> {
     );
   }
 
+  /// Animate map to selected city coordinates
+  void _animateToCity(double latitude, double longitude) {
+    _mapController.move(
+      LatLng(latitude, longitude),
+      13.0, // Zoom level for city view
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final cityState = ref.watch(cityProvider);
     final searchState = ref.watch(searchProvider);
+
+    // Listen to city changes and animate map to new location
+    ref.listen<CityState>(cityProvider, (previous, next) {
+      if (next.selectedCity != null && 
+          next.selectedCity!.latitude != null && 
+          next.selectedCity!.longitude != null &&
+          _isMapView) {
+        // Animate to the selected city coordinates
+        _animateToCity(
+          next.selectedCity!.latitude!, 
+          next.selectedCity!.longitude!
+        );
+      }
+    });
 
     // Show search overlay if searching
     if (searchState.isSearching) {
@@ -72,6 +96,7 @@ class _DiscoverPageState extends ConsumerState<DiscoverPage> {
                 children: [
                   // Full-screen map
                   FlutterMap(
+                    mapController: _mapController,
                     options: const MapOptions(
                       initialCenter: LatLng(47.3769, 8.5417), // Zurich
                       initialZoom: 13.0,
@@ -228,56 +253,74 @@ class _DiscoverPageState extends ConsumerState<DiscoverPage> {
                     child: Consumer(
                       builder: (context, ref, child) {
                         final locationState = ref.watch(locationProvider);
-                        final isLoading = locationState.status == LocationStatus.requesting;
+                        final isLoading =
+                            locationState.status == LocationStatus.requesting;
 
                         return FloatingActionButton(
-                          onPressed: isLoading
-                              ? null
-                              : () async {
-                                  final locationNotifier = ref.read(locationProvider.notifier);
-                                  final nearestCity = await locationNotifier.findNearestCity();
-                                  
-                                  if (nearestCity != null && context.mounted) {
-                                    ref.read(cityProvider.notifier).selectCity(nearestCity);
-                                    
-                                    // Show success message
-                                    ScaffoldMessenger.of(context).showSnackBar(
-                                      SnackBar(
-                                        content: Text('Location updated to ${nearestCity.name}'),
-                                        backgroundColor: Colors.green,
-                                        duration: const Duration(seconds: 2),
-                                        behavior: SnackBarBehavior.floating,
-                                        margin: const EdgeInsets.all(16),
-                                      ),
+                          onPressed:
+                              isLoading
+                                  ? null
+                                  : () async {
+                                    final locationNotifier = ref.read(
+                                      locationProvider.notifier,
                                     );
-                                  } else if (context.mounted) {
-                                    // Show error message
-                                    ScaffoldMessenger.of(context).showSnackBar(
-                                      const SnackBar(
-                                        content: Text('Couldn\'t find nearby cities. Please select manually.'),
-                                        backgroundColor: Colors.orange,
-                                        duration: Duration(seconds: 3),
-                                        behavior: SnackBarBehavior.floating,
-                                        margin: EdgeInsets.all(16),
-                                      ),
-                                    );
-                                  }
-                                },
+                                    final nearestCity =
+                                        await locationNotifier
+                                            .findNearestCity();
+
+                                    if (nearestCity != null &&
+                                        context.mounted) {
+                                      ref
+                                          .read(cityProvider.notifier)
+                                          .selectCity(nearestCity);
+
+                                      // Show success message
+                                      ScaffoldMessenger.of(
+                                        context,
+                                      ).showSnackBar(
+                                        SnackBar(
+                                          content: Text(
+                                            'Location updated to ${nearestCity.name}',
+                                          ),
+                                          backgroundColor: Colors.green,
+                                          duration: const Duration(seconds: 2),
+                                          behavior: SnackBarBehavior.floating,
+                                          margin: const EdgeInsets.all(16),
+                                        ),
+                                      );
+                                    } else if (context.mounted) {
+                                      // Show error message
+                                      ScaffoldMessenger.of(
+                                        context,
+                                      ).showSnackBar(
+                                        const SnackBar(
+                                          content: Text(
+                                            'Couldn\'t find nearby cities. Please select manually.',
+                                          ),
+                                          backgroundColor: Colors.orange,
+                                          duration: Duration(seconds: 3),
+                                          behavior: SnackBarBehavior.floating,
+                                          margin: EdgeInsets.all(16),
+                                        ),
+                                      );
+                                    }
+                                  },
                           backgroundColor: Colors.white,
                           foregroundColor: Theme.of(context).primaryColor,
                           elevation: 8,
-                          child: isLoading
-                              ? SizedBox(
-                                  width: 24,
-                                  height: 24,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                    valueColor: AlwaysStoppedAnimation<Color>(
-                                      Theme.of(context).primaryColor,
+                          child:
+                              isLoading
+                                  ? SizedBox(
+                                    width: 24,
+                                    height: 24,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                      valueColor: AlwaysStoppedAnimation<Color>(
+                                        Theme.of(context).primaryColor,
+                                      ),
                                     ),
-                                  ),
-                                )
-                              : const Icon(Icons.my_location, size: 24),
+                                  )
+                                  : const Icon(Icons.my_location, size: 24),
                         );
                       },
                     ),

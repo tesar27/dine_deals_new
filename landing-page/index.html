@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dine Deals - Connect Restaurants with Food Lovers</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FF6B35',
+                        secondary: '#F7931E',
+                        dark: '#2C1810',
+                        light: '#FFF8F0'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-light text-dark">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <i class="fas fa-utensils text-primary text-2xl mr-3"></i>
+                    <span class="text-2xl font-bold text-dark">Dine Deals</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#features" class="text-dark hover:text-primary transition duration-300">Features</a>
+                    <a href="#pricing" class="text-dark hover:text-primary transition duration-300">Pricing</a>
+                    <a href="#contact" class="text-dark hover:text-primary transition duration-300">Contact</a>
+                </div>
+                <div class="space-x-4">
+                    <button class="bg-primary text-white px-6 py-2 rounded-lg hover:bg-orange-600 transition duration-300">
+                        Get Started
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-br from-primary to-secondary text-white py-20">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center">
+                <div class="lg:w-1/2 mb-12 lg:mb-0">
+                    <h1 class="text-5xl lg:text-6xl font-bold mb-6">
+                        Discover Amazing <span class="text-yellow-300">Food Deals</span> Near You
+                    </h1>
+                    <p class="text-xl mb-8 text-orange-100">
+                        Connect food lovers with local restaurants through exclusive deals, reviews, and location-based discovery. Join thousands of satisfied customers saving money on great meals.
+                    </p>
+                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                        <button class="bg-white text-primary px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition duration-300 flex items-center justify-center">
+                            <i class="fab fa-apple mr-2"></i>
+                            Download for iOS
+                        </button>
+                        <button class="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-primary transition duration-300 flex items-center justify-center">
+                            <i class="fab fa-google-play mr-2"></i>
+                            Download for Android
+                        </button>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 flex justify-center">
+                    <div class="relative">
+                        <!-- iPhone Mockup -->
+                        <div class="w-80 h-160 bg-gray-900 rounded-3xl p-2 shadow-2xl">
+                            <div class="w-full h-full bg-white rounded-2xl overflow-hidden relative">
+                                <!-- Status Bar -->
+                                <div class="bg-primary h-10 flex items-center justify-between px-4 text-white text-sm">
+                                    <span>9:41</span>
+                                    <span>Dine Deals</span>
+                                    <div class="flex space-x-1">
+                                        <i class="fas fa-signal text-xs"></i>
+                                        <i class="fas fa-wifi text-xs"></i>
+                                        <i class="fas fa-battery-full text-xs"></i>
+                                    </div>
+                                </div>
+                                <!-- App Preview Content -->
+                                <div class="p-4">
+                                    <div class="flex items-center mb-4">
+                                        <i class="fas fa-map-marker-alt text-primary mr-2"></i>
+                                        <span class="text-sm text-gray-600">Find deals near you</span>
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-3">
+                                        <div class="bg-gradient-to-r from-red-400 to-red-500 rounded-lg p-3 text-white">
+                                            <h3 class="font-semibold text-sm">Pizza Palace</h3>
+                                            <p class="text-xs opacity-90">50% OFF</p>
+                                        </div>
+                                        <div class="bg-gradient-to-r from-green-400 to-green-500 rounded-lg p-3 text-white">
+                                            <h3 class="font-semibold text-sm">Burger Bliss</h3>
+                                            <p class="text-xs opacity-90">Buy 1 Get 1</p>
+                                        </div>
+                                        <div class="bg-gradient-to-r from-blue-400 to-blue-500 rounded-lg p-3 text-white">
+                                            <h3 class="font-semibold text-sm">Sushi Spot</h3>
+                                            <p class="text-xs opacity-90">30% OFF</p>
+                                        </div>
+                                        <div class="bg-gradient-to-r from-purple-400 to-purple-500 rounded-lg p-3 text-white">
+                                            <h3 class="font-semibold text-sm">Taco Time</h3>
+                                            <p class="text-xs opacity-90">Free Delivery</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Floating Elements -->
+                        <div class="absolute -top-4 -left-4 bg-yellow-400 text-dark px-3 py-1 rounded-full text-sm font-semibold">
+                            50% OFF
+                        </div>
+                        <div class="absolute -bottom-4 -right-4 bg-green-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                            Free Delivery
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-dark mb-4">Why Choose Dine Deals?</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Discover the perfect dining experience with our comprehensive platform designed for food lovers and restaurant partners.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="text-center p-6 rounded-xl hover:shadow-lg transition duration-300">
+                    <div class="bg-primary text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-map-marker-alt text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Location-Based Discovery</h3>
+                    <p class="text-gray-600">Find amazing restaurants and deals near your current location with smart GPS integration.</p>
+                </div>
+
+                <div class="text-center p-6 rounded-xl hover:shadow-lg transition duration-300">
+                    <div class="bg-secondary text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-tags text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Exclusive Deals</h3>
+                    <p class="text-gray-600">Access exclusive discounts and promotions that you won't find anywhere else.</p>
+                </div>
+
+                <div class="text-center p-6 rounded-xl hover:shadow-lg transition duration-300">
+                    <div class="bg-green-500 text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-star text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Real Reviews</h3>
+                    <p class="text-gray-600">Read authentic reviews from verified customers to make informed dining decisions.</p>
+                </div>
+
+                <div class="text-center p-6 rounded-xl hover:shadow-lg transition duration-300">
+                    <div class="bg-blue-500 text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-mobile-alt text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Easy Booking</h3>
+                    <p class="text-gray-600">Reserve tables instantly with our seamless booking system integrated with restaurant partners.</p>
+                </div>
+
+                <div class="text-center p-6 rounded-xl hover:shadow-lg transition duration-300">
+                    <div class="bg-purple-500 text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-utensils text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Diverse Cuisine</h3>
+                    <p class="text-gray-600">Explore a wide variety of cuisines and dietary preferences to satisfy every craving.</p>
+                </div>
+
+                <div class="text-center p-6 rounded-xl hover:shadow-lg transition duration-300">
+                    <div class="bg-pink-500 text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-heart text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Save Favorites</h3>
+                    <p class="text-gray-600">Create your personal list of favorite restaurants and never miss their latest deals.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section for Restaurant Partners -->
+    <section id="pricing" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-dark mb-4">Restaurant Partner Plans</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Join thousands of successful restaurants using Dine Deals to attract more customers and grow their business.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Basic Plan -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg border-2 border-gray-100 hover:shadow-xl transition duration-300">
+                    <div class="text-center">
+                        <h3 class="text-2xl font-bold text-dark mb-2">Starter</h3>
+                        <div class="mb-6">
+                            <span class="text-4xl font-bold text-primary">€10</span>
+                            <span class="text-gray-500">/month</span>
+                        </div>
+                        <p class="text-gray-600 mb-6">Perfect for new restaurants getting started</p>
+                    </div>
+                    
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span>Listed in app</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span>Basic profile setup</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span>Customer reviews</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span>Contact information</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span>Photo gallery (5 photos)</span>
+                        </li>
+                    </ul>
+                    
+                    <button class="w-full bg-gray-100 text-dark py-3 rounded-lg font-semibold hover:bg-gray-200 transition duration-300">
+                        Get Started
+                    </button>
+                </div>
+
+                <!-- Pro Plan -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg border-2 border-primary hover:shadow-xl transition duration-300 relative">
+                    <div class="absolute -top-3 left-1/2 transform -translate-x-1/2">
+                        <span class="bg-primary text-white px-4 py-1 rounded-full text-sm font-semibold">Popular</span>
+                    </div>
+                    
+                    <div class="text-center">
+                        <h3 class="text-2xl font-bold text-dark mb-2">Professional</h3>
+                        <div class="mb-6">
+                            <span class="text-4xl font-bold text-primary">€49</span>
+                            <span class="text-gray-500">/month</span>
+                        </div>
+                        <p class="text-gray-600 mb-6">Advanced features for growing businesses</p>
+                    </div>
+                    
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span>Everything in Starter</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span>Menu management</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span>View analytics</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span>Visitor insights</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span>Deal creation tools</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span>Priority support</span>
+                        </li>
+                    </ul>
+                    
+                    <button class="w-full bg-primary text-white py-3 rounded-lg font-semibold hover:bg-orange-600 transition duration-300">
+                        Start Free Trial
+                    </button>
+                </div>
+
+                <!-- Business Plan -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg border-2 border-gray-100 hover:shadow-xl transition duration-300">
+                    <div class="text-center">
+                        <h3 class="text-2xl font-bold text-dark mb-2">Business</h3>
+                        <div class="mb-6">
+                            <span class="text-4xl font-bold text-primary">€99</span>
+                            <span class="text-gray-500">/month</span>
+                        </div>
+                        <p class="text-gray-600 mb-6">Scale your restaurant to the next level</p>
+                    </div>
+                    
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span>Everything in Professional</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span>Advanced analytics</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span>Customer behavior insights</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span>Automated marketing campaigns</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span>Integration APIs</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span>Multiple location management</span>
+                        </li>
+                    </ul>
+                    
+                    <button class="w-full bg-secondary text-white py-3 rounded-lg font-semibold hover:bg-yellow-600 transition duration-300">
+                        Scale Your Business
+                    </button>
+                </div>
+
+                <!-- Enterprise Plan -->
+                <div class="bg-gradient-to-br from-purple-600 to-purple-800 rounded-2xl p-8 shadow-lg text-white hover:shadow-xl transition duration-300">
+                    <div class="text-center">
+                        <h3 class="text-2xl font-bold mb-2">Enterprise</h3>
+                        <div class="mb-6">
+                            <span class="text-xl">Custom</span>
+                            <span class="text-sm opacity-80">/pricing</span>
+                        </div>
+                        <p class="opacity-90 mb-6">Full-service solution for restaurant chains</p>
+                    </div>
+                    
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-400 mr-3"></i>
+                            <span>Everything in Business</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-400 mr-3"></i>
+                            <span>Custom branded website</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-400 mr-3"></i>
+                            <span>Blog & content management</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-400 mr-3"></i>
+                            <span>White-label solutions</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-400 mr-3"></i>
+                            <span>Dedicated account manager</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-400 mr-3"></i>
+                            <span>24/7 premium support</span>
+                        </li>
+                    </ul>
+                    
+                    <button class="w-full bg-white text-purple-700 py-3 rounded-lg font-semibold hover:bg-gray-100 transition duration-300">
+                        Contact Sales
+                    </button>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <p class="text-gray-600 mb-4">All plans include a 30-day free trial. No setup fees or hidden costs.</p>
+                <p class="text-sm text-gray-500">Need help choosing? <a href="#contact" class="text-primary hover:underline">Contact our team</a></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-20 bg-primary text-white">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 text-center">
+                <div>
+                    <div class="text-4xl font-bold mb-2">10,000+</div>
+                    <div class="text-orange-200">Happy Customers</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-bold mb-2">500+</div>
+                    <div class="text-orange-200">Partner Restaurants</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-bold mb-2">50,000+</div>
+                    <div class="text-orange-200">Deals Redeemed</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-bold mb-2">4.9★</div>
+                    <div class="text-orange-200">App Store Rating</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-dark text-white">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl font-bold mb-6">Ready to Grow Your Restaurant?</h2>
+            <p class="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+                Join thousands of successful restaurants that trust Dine Deals to connect with food lovers and increase their revenue.
+            </p>
+            <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 justify-center">
+                <button class="bg-primary text-white px-8 py-4 rounded-lg font-semibold hover:bg-orange-600 transition duration-300">
+                    Start Free Trial
+                </button>
+                <button class="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-dark transition duration-300">
+                    Schedule Demo
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-utensils text-primary text-2xl mr-3"></i>
+                        <span class="text-2xl font-bold">Dine Deals</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">Connecting food lovers with amazing restaurant deals worldwide.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-primary"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-primary"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-primary"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-primary"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">For Customers</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">Download App</a></li>
+                        <li><a href="#" class="hover:text-white">How It Works</a></li>
+                        <li><a href="#" class="hover:text-white">Find Deals</a></li>
+                        <li><a href="#" class="hover:text-white">Customer Support</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">For Restaurants</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">Partner With Us</a></li>
+                        <li><a href="#" class="hover:text-white">Pricing Plans</a></li>
+                        <li><a href="#" class="hover:text-white">Success Stories</a></li>
+                        <li><a href="#" class="hover:text-white">Restaurant Dashboard</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Company</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">About Us</a></li>
+                        <li><a href="#" class="hover:text-white">Careers</a></li>
+                        <li><a href="#" class="hover:text-white">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-white">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 Dine Deals. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(20px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
