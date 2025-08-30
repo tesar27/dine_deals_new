@@ -1,4 +1,5 @@
 import 'package:json_annotation/json_annotation.dart';
+import 'opening_hours.dart';
 
 part 'restaurant.g.dart';
 
@@ -20,6 +21,8 @@ class Restaurant {
   @JsonKey(name: 'city_id')
   final int? cityId;
   final List<String>? tags;
+  @JsonKey(name: 'opening_hours')
+  final List<OpeningHours>? openingHours;
 
   const Restaurant({
     required this.id,
@@ -34,6 +37,7 @@ class Restaurant {
     this.createdAt,
     this.cityId,
     this.tags,
+    this.openingHours,
   });
 
   factory Restaurant.fromJson(Map<String, dynamic> json) =>
@@ -53,6 +57,7 @@ class Restaurant {
     DateTime? createdAt,
     int? cityId,
     List<String>? tags,
+    List<OpeningHours>? openingHours,
   }) {
     return Restaurant(
       id: id ?? this.id,
@@ -67,8 +72,39 @@ class Restaurant {
       createdAt: createdAt ?? this.createdAt,
       cityId: cityId ?? this.cityId,
       tags: tags ?? this.tags,
+      openingHours: openingHours ?? this.openingHours,
     );
   }
 
   bool get hasValidLocation => latitude != null && longitude != null;
+
+  /// Check if restaurant is currently open
+  bool get isCurrentlyOpen {
+    if (openingHours == null || openingHours!.isEmpty) {
+      return true; // Assume open if no hours specified
+    }
+    
+    final now = DateTime.now();
+    final dayOfWeek = _getDayOfWeek(now.weekday);
+    
+    final todayHours = openingHours!.firstWhere(
+      (hours) => hours.dayOfWeek.toLowerCase() == dayOfWeek,
+      orElse: () => const OpeningHours(dayOfWeek: '', isClosed: true),
+    );
+    
+    return todayHours.isOpenAt(now);
+  }
+
+  String _getDayOfWeek(int weekday) {
+    switch (weekday) {
+      case 1: return 'monday';
+      case 2: return 'tuesday';
+      case 3: return 'wednesday';
+      case 4: return 'thursday';
+      case 5: return 'friday';
+      case 6: return 'saturday';
+      case 7: return 'sunday';
+      default: return 'monday';
+    }
+  }
 }

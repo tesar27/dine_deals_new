@@ -151,13 +151,36 @@ class RestaurantCard extends StatelessWidget {
 
                   const SizedBox(height: 4),
 
-                  // Category and Tags
-                  Text(
-                    restaurant.category,
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: Theme.of(context).colorScheme.primary,
-                      fontWeight: FontWeight.w500,
-                    ),
+                  // Category and Status Row
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      // Category
+                      Text(
+                        restaurant.category,
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: Theme.of(context).colorScheme.primary,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                      
+                      // Open/Closed Status
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                        decoration: BoxDecoration(
+                          color: restaurant.statusColor.withOpacity(0.1),
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(color: restaurant.statusColor, width: 1),
+                        ),
+                        child: Text(
+                          restaurant.statusText,
+                          style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                            color: restaurant.statusColor,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
 
                   const SizedBox(height: 8),

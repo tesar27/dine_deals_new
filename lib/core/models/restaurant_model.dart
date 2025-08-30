@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:flutter/material.dart';
 
 part 'restaurant_model.freezed.dart';
 part 'restaurant_model.g.dart';
@@ -32,6 +33,57 @@ class Restaurant with _$Restaurant {
 
   factory Restaurant.fromJson(Map<String, dynamic> json) =>
       _$RestaurantFromJson(json);
+}
+
+extension RestaurantStatus on Restaurant {
+  /// Get real-time open/closed status based on current time
+  /// For now, simulate dynamic status based on time of day
+  bool get isCurrentlyOpen {
+    final now = DateTime.now();
+    final hour = now.hour;
+    
+    // Simple logic: most restaurants are closed from 2 AM to 6 AM
+    if (hour >= 2 && hour < 6) {
+      return false;
+    }
+    
+    // Different categories have different typical hours
+    switch (category.toLowerCase()) {
+      case 'cafe':
+      case 'coffee':
+        return hour >= 6 && hour < 22; // 6 AM - 10 PM
+      case 'bar':
+      case 'pub':
+        return hour >= 16 && hour < 2; // 4 PM - 2 AM
+      case 'breakfast':
+        return hour >= 6 && hour < 15; // 6 AM - 3 PM
+      default:
+        return hour >= 8 && hour < 23; // 8 AM - 11 PM for most restaurants
+    }
+  }
+
+  /// Get status text for UI display
+  String get statusText {
+    if (isCurrentlyOpen) {
+      return 'Open';
+    } else {
+      final now = DateTime.now();
+      final hour = now.hour;
+      
+      if (hour >= 2 && hour < 6) {
+        return 'Closed';
+      } else if (hour < 8) {
+        return 'Opens at 8:00 AM';
+      } else {
+        return 'Closed';
+      }
+    }
+  }
+
+  /// Get status color for UI
+  Color get statusColor {
+    return isCurrentlyOpen ? Colors.green : Colors.red;
+  }
 }
 
 @freezed
