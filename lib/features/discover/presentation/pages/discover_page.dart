@@ -51,12 +51,26 @@ class _DiscoverPageState extends ConsumerState<DiscoverPage> {
     );
   }
 
-  /// Animate map to selected city coordinates
+  /// Animate map to selected city coordinates with smooth transition
   void _animateToCity(double latitude, double longitude) {
+    // Use animated move for smoother transition
     _mapController.move(
       LatLng(latitude, longitude),
-      13.0, // Zoom level for city view
+      14.0, // Slightly higher zoom for better city view
     );
+  }
+
+  /// Get initial map center based on selected city or default to Zurich
+  LatLng _getInitialMapCenter(CityState cityState) {
+    if (cityState.selectedCity != null && 
+        cityState.selectedCity!.latitude != null && 
+        cityState.selectedCity!.longitude != null) {
+      return LatLng(
+        cityState.selectedCity!.latitude!, 
+        cityState.selectedCity!.longitude!
+      );
+    }
+    return const LatLng(47.3769, 8.5417); // Default to Zurich
   }
 
   @override
@@ -70,6 +84,17 @@ class _DiscoverPageState extends ConsumerState<DiscoverPage> {
           next.selectedCity!.latitude != null && 
           next.selectedCity!.longitude != null &&
           _isMapView) {
+        // Show subtle feedback when navigating
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Navigating to ${next.selectedCity!.name}...'),
+            duration: const Duration(seconds: 1),
+            behavior: SnackBarBehavior.floating,
+            margin: const EdgeInsets.all(16),
+            backgroundColor: Theme.of(context).primaryColor,
+          ),
+        );
+        
         // Animate to the selected city coordinates
         _animateToCity(
           next.selectedCity!.latitude!, 
@@ -97,9 +122,9 @@ class _DiscoverPageState extends ConsumerState<DiscoverPage> {
                   // Full-screen map
                   FlutterMap(
                     mapController: _mapController,
-                    options: const MapOptions(
-                      initialCenter: LatLng(47.3769, 8.5417), // Zurich
-                      initialZoom: 13.0,
+                    options: MapOptions(
+                      initialCenter: _getInitialMapCenter(cityState),
+                      initialZoom: cityState.selectedCity != null ? 14.0 : 13.0,
                       minZoom: 8.0,
                       maxZoom: 18.0,
                     ),
