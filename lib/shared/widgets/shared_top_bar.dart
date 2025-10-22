@@ -19,10 +19,10 @@ class SharedTopBar extends ConsumerWidget implements PreferredSizeWidget {
 
     return Container(
       decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surface.withOpacity(0.95),
+        color: Theme.of(context).colorScheme.surface.withValues(alpha: 0.95),
         boxShadow: [
           BoxShadow(
-            color: Colors.white.withOpacity(0.6),
+            color: Colors.white.withValues(alpha: 0.6),
             blurRadius: 8,
             offset: const Offset(0, 2),
             spreadRadius: 8,
@@ -71,7 +71,7 @@ class SharedTopBar extends ConsumerWidget implements PreferredSizeWidget {
                           Icons.keyboard_arrow_down,
                           color: Theme.of(
                             context,
-                          ).colorScheme.onSurface.withOpacity(0.6),
+                          ).colorScheme.onSurface.withValues(alpha: 0.6),
                           size: 24,
                         ),
                       ],

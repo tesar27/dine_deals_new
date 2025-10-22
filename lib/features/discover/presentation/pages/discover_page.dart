@@ -28,6 +28,15 @@ class _DiscoverPageState extends ConsumerState<DiscoverPage> {
   bool _isMapView = true; // Default to map view for NeoTaste style
 
   @override
+  void initState() {
+    super.initState();
+    // Trigger location fetch when page loads
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      ref.read(locationProvider.notifier).getCurrentPosition();
+    });
+  }
+
+  @override
   void dispose() {
     _scrollController.dispose();
     _mapController.dispose();
@@ -62,12 +71,12 @@ class _DiscoverPageState extends ConsumerState<DiscoverPage> {
 
   /// Get initial map center based on selected city or default to Zurich
   LatLng _getInitialMapCenter(CityState cityState) {
-    if (cityState.selectedCity != null && 
-        cityState.selectedCity!.latitude != null && 
+    if (cityState.selectedCity != null &&
+        cityState.selectedCity!.latitude != null &&
         cityState.selectedCity!.longitude != null) {
       return LatLng(
-        cityState.selectedCity!.latitude!, 
-        cityState.selectedCity!.longitude!
+        cityState.selectedCity!.latitude!,
+        cityState.selectedCity!.longitude!,
       );
     }
     return const LatLng(47.3769, 8.5417); // Default to Zurich
@@ -80,8 +89,8 @@ class _DiscoverPageState extends ConsumerState<DiscoverPage> {
 
     // Listen to city changes and animate map to new location
     ref.listen<CityState>(cityProvider, (previous, next) {
-      if (next.selectedCity != null && 
-          next.selectedCity!.latitude != null && 
+      if (next.selectedCity != null &&
+          next.selectedCity!.latitude != null &&
           next.selectedCity!.longitude != null &&
           _isMapView) {
         // Show subtle feedback when navigating
@@ -94,11 +103,11 @@ class _DiscoverPageState extends ConsumerState<DiscoverPage> {
             backgroundColor: Theme.of(context).primaryColor,
           ),
         );
-        
+
         // Animate to the selected city coordinates
         _animateToCity(
-          next.selectedCity!.latitude!, 
-          next.selectedCity!.longitude!
+          next.selectedCity!.latitude!,
+          next.selectedCity!.longitude!,
         );
       }
     });
@@ -141,6 +150,7 @@ class _DiscoverPageState extends ConsumerState<DiscoverPage> {
                           'd',
                         ], // Standard CARTO subdomains
                         // It's polite and often required to identify your app
+                        retinaMode: RetinaMode.isHighDensity(context),
                         userAgentPackageName: 'com.yerbolat.dinedeals',
                         additionalOptions: const {
                           'attribution':
@@ -155,6 +165,7 @@ class _DiscoverPageState extends ConsumerState<DiscoverPage> {
                             'https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}{r}.png',
                         subdomains: const ['a', 'b', 'c', 'd'],
                         userAgentPackageName: 'com.yerbolat.dinedeals',
+                        retinaMode: RetinaMode.isHighDensity(context),
                         additionalOptions: const {
                           'attribution': '© CARTO © OpenStreetMap contributors',
                         },
@@ -187,7 +198,9 @@ class _DiscoverPageState extends ConsumerState<DiscoverPage> {
                                       ),
                                       boxShadow: [
                                         BoxShadow(
-                                          color: Colors.black.withOpacity(0.25),
+                                          color: Colors.black.withValues(
+                                            alpha: 0.25,
+                                          ),
                                           blurRadius: 6,
                                           offset: const Offset(0, 3),
                                         ),
@@ -202,6 +215,51 @@ class _DiscoverPageState extends ConsumerState<DiscoverPage> {
                                 ),
                               );
                             }).toList(),
+                      ),
+                      // Add user location marker
+                      Consumer(
+                        builder: (context, ref, child) {
+                          final locationState = ref.watch(locationProvider);
+                          final position = locationState.currentPosition;
+
+                          if (position == null) return const SizedBox.shrink();
+
+                          return MarkerLayer(
+                            markers: [
+                              Marker(
+                                point: LatLng(
+                                  position.latitude,
+                                  position.longitude,
+                                ),
+                                width: 50,
+                                height: 50,
+                                child: Container(
+                                  decoration: BoxDecoration(
+                                    color: Colors.blue.withValues(alpha: 0.3),
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: Center(
+                                    child: Container(
+                                      width: 16,
+                                      height: 16,
+                                      decoration: const BoxDecoration(
+                                        color: Colors.blue,
+                                        shape: BoxShape.circle,
+                                        boxShadow: [
+                                          BoxShadow(
+                                            color: Colors.white,
+                                            blurRadius: 3,
+                                            spreadRadius: 2,
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          );
+                        },
                       ),
                     ],
                   ),
@@ -218,11 +276,11 @@ class _DiscoverPageState extends ConsumerState<DiscoverPage> {
                         decoration: BoxDecoration(
                           color: Theme.of(
                             context,
-                          ).colorScheme.surface.withOpacity(0.95),
+                          ).colorScheme.surface.withValues(alpha: 0.95),
                           borderRadius: BorderRadius.circular(16),
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.black.withOpacity(0.15),
+                              color: Colors.black.withValues(alpha: 0.15),
                               blurRadius: 20,
                               offset: const Offset(0, 8),
                             ),
@@ -392,11 +450,11 @@ class _DiscoverPageState extends ConsumerState<DiscoverPage> {
                 decoration: BoxDecoration(
                   color: Theme.of(
                     context,
-                  ).colorScheme.surface.withOpacity(0.95),
+                  ).colorScheme.surface.withValues(alpha: 0.95),
                   borderRadius: BorderRadius.circular(30),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.15),
+                      color: Colors.black.withValues(alpha: 0.15),
                       blurRadius: 16,
                       offset: const Offset(0, 4),
                     ),
@@ -475,7 +533,7 @@ class _DiscoverPageState extends ConsumerState<DiscoverPage> {
                           height: 30,
                           color: Theme.of(
                             context,
-                          ).colorScheme.outline.withOpacity(0.3),
+                          ).colorScheme.outline.withValues(alpha: 0.3),
                         ),
 
                         // Map/List Toggle Button (Right side)

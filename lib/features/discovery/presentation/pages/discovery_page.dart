@@ -35,7 +35,7 @@ class _DiscoveryPageState extends ConsumerState<DiscoveryPage> {
             : MockDataService.getRestaurantsByCategory(_selectedCategory);
 
     return Scaffold(
-      backgroundColor: Theme.of(context).colorScheme.background,
+      backgroundColor: Theme.of(context).colorScheme.surface,
       body: CustomScrollView(
         controller: _scrollController,
         slivers: [

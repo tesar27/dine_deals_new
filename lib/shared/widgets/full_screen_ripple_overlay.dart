@@ -80,8 +80,8 @@ class FullScreenRippleOverlayState extends State<FullScreenRippleOverlay>
                   painter: RipplePainter(
                     center: _rippleCenter!,
                     radius: maxRadius * _rippleAnimation.value,
-                    color: _rippleColor!.withOpacity(
-                      0.15 * (1 - _rippleAnimation.value),
+                    color: _rippleColor!.withValues(
+                      alpha: 0.15 * (1 - _rippleAnimation.value),
                     ),
                   ),
                   size: Size.infinite,

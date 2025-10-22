@@ -1,3 +1,4 @@
+import 'package:geolocator/geolocator.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../models/city.dart';
 import '../services/supabase_service.dart';
@@ -90,7 +91,7 @@ class CityRepository {
   Future<City?> getNearestCity({
     required double latitude,
     required double longitude,
-    double maxDistanceKm = 50.0,
+    double maxDistanceKm = 50.0, // Increased from 1.0 to 50.0 km
   }) async {
     try {
       final response = await _client.rpc(
@@ -107,53 +108,66 @@ class CityRepository {
       }
       return null;
     } catch (e) {
+      print('RPC get_nearest_city failed: $e, using local fallback');
       // Fallback to simple query if function doesn't exist
       final cities = await getCities();
-      if (cities.isEmpty) return null;
+      if (cities.isEmpty) {
+        print('No cities available');
+        return null;
+      }
 
-      // Simple distance calculation fallback
+      print('Calculating distances for ${cities.length} cities...');
+
+      // Simple distance calculation fallback using Geolocator
       City? nearest;
       double? minDistance;
 
       for (final city in cities) {
         if (city.latitude != null && city.longitude != null) {
-          final distance = _calculateDistance(
+          // Use Geolocator's distanceBetween which is more reliable
+          final distanceMeters = Geolocator.distanceBetween(
             latitude,
             longitude,
             city.latitude!,
             city.longitude!,
           );
+          final distanceKm = distanceMeters / 1000.0;
 
-          if (distance <= maxDistanceKm &&
-              (minDistance == null || distance < minDistance)) {
-            minDistance = distance;
+          print(
+            'City "${city.name}" at (${city.latitude}, ${city.longitude}): ${distanceKm.toStringAsFixed(2)} km',
+          );
+
+          if (distanceKm <= maxDistanceKm &&
+              (minDistance == null || distanceKm < minDistance)) {
+            minDistance = distanceKm;
             nearest = city;
           }
         }
+      }
+
+      if (nearest != null) {
+        print(
+          'Nearest city: ${nearest.name} at ${minDistance!.toStringAsFixed(2)} km',
+        );
+      } else {
+        print('No city found within $maxDistanceKm km radius');
       }
 
       return nearest;
     }
   }
 
-  // Simple distance calculation (Haversine formula approximation)
-  double _calculateDistance(
-    double lat1,
-    double lon1,
-    double lat2,
-    double lon2,
-  ) {
-    const double earthRadius = 6371; // km
-    final double dLat = _toRadians(lat2 - lat1);
-    final double dLon = _toRadians(lon2 - lon1);
-    final double a =
-        0.5 -
-        (lat1 * lat1 + lat2 * lat2) / 2 +
-        (1 - dLat * dLat / 2) * (1 - dLon * dLon / 2);
-    return earthRadius * 2 * (a < 0 ? 0 : (a > 1 ? 1 : a));
-  }
+  // Helper method to fetch all city records as maps (for LocationService compatibility)
+  Future<List<Map<String, dynamic>>> fetchCityRecords() async {
+    try {
+      final response = await _client
+          .from('cities')
+          .select()
+          .order('name', ascending: true);
 
-  double _toRadians(double degrees) {
-    return degrees * (3.14159265359 / 180);
+      return (response as List).cast<Map<String, dynamic>>();
+    } catch (e) {
+      throw Exception('Failed to fetch city records: $e');
+    }
   }
 }

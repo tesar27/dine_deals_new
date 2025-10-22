@@ -18,30 +18,32 @@ class DeliveryEstimator {
 
     // Base travel time in minutes
     double travelTime = (distanceKm / _averageSpeedKmh) * 60;
-    
+
     // Category-based preparation time adjustments
     int preparationTime = _getPreparationTime(restaurantCategory);
-    
+
     // Rating-based adjustment (better restaurants might be busier)
     double ratingMultiplier = restaurantRating >= 4.5 ? 1.2 : 1.0;
-    
+
     // Peak hour adjustment (lunch: 11-14, dinner: 18-21)
     double peakMultiplier = _getPeakHourMultiplier();
-    
+
     // Calculate total time
-    double totalTime = (travelTime + preparationTime + _bufferTimeMin) * 
-                      ratingMultiplier * peakMultiplier;
-    
+    double totalTime =
+        (travelTime + preparationTime + _bufferTimeMin) *
+        ratingMultiplier *
+        peakMultiplier;
+
     // Round to nearest 5-minute interval
     int roundedTime = (totalTime / 5).round() * 5;
-    
+
     // Ensure minimum delivery time
     int finalTime = math.max(roundedTime, 15);
-    
+
     // Format as range (e.g., "25-35 min")
     int minTime = finalTime - 5;
     int maxTime = finalTime + 5;
-    
+
     return '$minTime-$maxTime min';
   }
 
@@ -71,22 +73,22 @@ class DeliveryEstimator {
   static double _getPeakHourMultiplier() {
     final now = DateTime.now();
     final hour = now.hour;
-    
+
     // Lunch peak: 11:00-14:00
     if (hour >= 11 && hour <= 14) {
       return 1.3;
     }
-    
+
     // Dinner peak: 18:00-21:00
     if (hour >= 18 && hour <= 21) {
       return 1.4;
     }
-    
+
     // Late night: 22:00-02:00
     if (hour >= 22 || hour <= 2) {
       return 1.1;
     }
-    
+
     return 1.0; // Normal hours
   }
 
@@ -98,17 +100,17 @@ class DeliveryEstimator {
   }) {
     double baseFee = 2.50;
     double distanceFee = distanceKm * 0.80; // 80 cents per km
-    
+
     // Free delivery for orders over 30 CHF
     if (orderValue >= 30.0) {
       return 0.0;
     }
-    
+
     // Peak hour surcharge
     if (isPeakHour) {
       baseFee += 1.0;
     }
-    
+
     // Cap maximum delivery fee
     double totalFee = baseFee + distanceFee;
     return math.min(totalFee, 8.50);
@@ -124,7 +126,7 @@ class DeliveryEstimator {
   static String getNextTimeSlotInfo() {
     final now = DateTime.now();
     final hour = now.hour;
-    
+
     if (hour < 11) {
       return 'Lunch rush starts at 11:00 AM';
     } else if (hour >= 11 && hour <= 14) {

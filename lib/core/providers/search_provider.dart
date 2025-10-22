@@ -60,7 +60,8 @@ class SearchNotifier extends StateNotifier<SearchState> {
     // Simulate search delay
     Future.delayed(const Duration(seconds: 1), () {
       final allRestaurants = MockDataService.getMockRestaurants();
-      var results = allRestaurants.where((restaurant) {
+      var results =
+          allRestaurants.where((restaurant) {
             return restaurant.name.toLowerCase().contains(
                   query.toLowerCase(),
                 ) ||
@@ -77,7 +78,7 @@ class SearchNotifier extends StateNotifier<SearchState> {
 
       // Apply filters
       results = _applyFilters(results);
-      
+
       state = state.copyWith(results: results, isLoading: false);
     });
   }
@@ -89,9 +90,9 @@ class SearchNotifier extends StateNotifier<SearchState> {
     } else {
       currentFilters.add(filter);
     }
-    
+
     state = state.copyWith(filters: currentFilters);
-    
+
     // Re-search with new filters
     if (state.query.isNotEmpty) {
       _performSearch(state.query);
@@ -100,7 +101,7 @@ class SearchNotifier extends StateNotifier<SearchState> {
 
   List<Restaurant> _applyFilters(List<Restaurant> restaurants) {
     var filtered = restaurants;
-    
+
     for (final filter in state.filters) {
       switch (filter) {
         case 'open':
@@ -108,15 +109,16 @@ class SearchNotifier extends StateNotifier<SearchState> {
           break;
         case 'fast':
           // Fast delivery: less than 30 minutes
-          filtered = filtered.where((r) {
-            final timeStr = r.dynamicDeliveryTime;
-            final match = RegExp(r'(\d+)-(\d+)').firstMatch(timeStr);
-            if (match != null) {
-              final maxTime = int.parse(match.group(2) ?? '60');
-              return maxTime <= 30;
-            }
-            return false;
-          }).toList();
+          filtered =
+              filtered.where((r) {
+                final timeStr = r.dynamicDeliveryTime;
+                final match = RegExp(r'(\d+)-(\d+)').firstMatch(timeStr);
+                if (match != null) {
+                  final maxTime = int.parse(match.group(2) ?? '60');
+                  return maxTime <= 30;
+                }
+                return false;
+              }).toList();
           break;
         case 'rated':
           filtered = filtered.where((r) => r.rating >= 4.5).toList();
@@ -129,7 +131,7 @@ class SearchNotifier extends StateNotifier<SearchState> {
           break;
       }
     }
-    
+
     return filtered;
   }
 }

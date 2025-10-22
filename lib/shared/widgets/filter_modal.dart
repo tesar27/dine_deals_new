@@ -129,7 +129,7 @@ class _FilterModalState extends State<FilterModal> {
                                 Theme.of(context).colorScheme.surface,
                             selectedColor: Theme.of(
                               context,
-                            ).colorScheme.primary.withOpacity(0.15),
+                            ).colorScheme.primary.withValues(alpha: 0.15),
                             checkmarkColor:
                                 Theme.of(context).colorScheme.primary,
                             labelStyle: TextStyle(
@@ -146,9 +146,8 @@ class _FilterModalState extends State<FilterModal> {
                               color:
                                   _selectedCuisine == cuisine
                                       ? Theme.of(context).colorScheme.primary
-                                      : Theme.of(
-                                        context,
-                                      ).colorScheme.outline.withOpacity(0.5),
+                                      : Theme.of(context).colorScheme.outline
+                                          .withValues(alpha: 0.5),
                             ),
                           );
                         }).toList(),
@@ -204,7 +203,7 @@ class _FilterModalState extends State<FilterModal> {
                         decoration: BoxDecoration(
                           color: Theme.of(
                             context,
-                          ).colorScheme.primary.withOpacity(0.1),
+                          ).colorScheme.primary.withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(16),
                         ),
                         child: Row(
@@ -249,7 +248,7 @@ class _FilterModalState extends State<FilterModal> {
                                 Theme.of(context).colorScheme.surface,
                             selectedColor: Theme.of(
                               context,
-                            ).colorScheme.primary.withOpacity(0.15),
+                            ).colorScheme.primary.withValues(alpha: 0.15),
                             checkmarkColor:
                                 Theme.of(context).colorScheme.primary,
                             labelStyle: TextStyle(
@@ -266,9 +265,8 @@ class _FilterModalState extends State<FilterModal> {
                               color:
                                   _deliveryTime == time
                                       ? Theme.of(context).colorScheme.primary
-                                      : Theme.of(
-                                        context,
-                                      ).colorScheme.outline.withOpacity(0.5),
+                                      : Theme.of(context).colorScheme.outline
+                                          .withValues(alpha: 0.5),
                             ),
                           );
                         }).toList(),

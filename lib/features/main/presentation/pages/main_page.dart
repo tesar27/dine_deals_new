@@ -12,7 +12,7 @@ class MainPage extends StatefulWidget {
 }
 
 class _MainPageState extends State<MainPage> {
-  int _currentIndex = 0;
+  int _currentIndex = 1;
 
   final List<NavigationDestination> _destinations = const [
     NavigationDestination(
@@ -83,7 +83,7 @@ class _MainPageState extends State<MainPage> {
         decoration: BoxDecoration(
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.1),
+              color: Colors.black.withValues(alpha: 0.1),
               blurRadius: 10,
               offset: const Offset(0, -2),
             ),
@@ -97,7 +97,7 @@ class _MainPageState extends State<MainPage> {
           surfaceTintColor: Colors.transparent,
           indicatorColor: Theme.of(
             context,
-          ).colorScheme.primary.withOpacity(0.15),
+          ).colorScheme.primary.withValues(alpha: 0.15),
           labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
           height: 80,
         ),

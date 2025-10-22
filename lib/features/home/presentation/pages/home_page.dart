@@ -10,6 +10,7 @@ import '../../../../shared/widgets/search_overlay.dart';
 import '../../../../shared/widgets/promotion_banner.dart';
 import '../../../../shared/widgets/peak_hour_info.dart';
 import '../../../city_selection/city_selection_screen.dart';
+import '../../widgets/quick_actions_section.dart';
 
 class HomePage extends ConsumerStatefulWidget {
   const HomePage({super.key});
@@ -73,7 +74,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                     style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                       color: Theme.of(
                         context,
-                      ).colorScheme.onSurface.withOpacity(0.7),
+                      ).colorScheme.onSurface.withValues(alpha: 0.7),
                     ),
                   ),
                 ],
@@ -82,54 +83,10 @@ class _HomePageState extends ConsumerState<HomePage> {
           ),
 
           // Peak Hour Information
-          const SliverToBoxAdapter(
-            child: PeakHourInfo(),
-          ),
+          const SliverToBoxAdapter(child: PeakHourInfo()),
 
           // Quick Actions (similar to NeoTaste)
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Quick Actions',
-                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  Row(
-                    children: [
-                      _buildQuickActionCard(
-                        context,
-                        'Order Again',
-                        Icons.refresh,
-                        Colors.blue,
-                      ),
-                      const SizedBox(width: 12),
-                      _buildQuickActionCard(
-                        context,
-                        'Favorites',
-                        Icons.favorite,
-                        Colors.red,
-                      ),
-                      const SizedBox(width: 12),
-                      _buildQuickActionCard(
-                        context,
-                        'Offers',
-                        Icons.local_offer,
-                        Colors.orange,
-                      ),
-                      const SizedBox(width: 12),
-                      _buildLocationActionCard(context, ref),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          ),
+          const SliverToBoxAdapter(child: QuickActionsSection()),
 
           // Promotion Banner
           if (promotedRestaurants.isNotEmpty)
@@ -179,17 +136,24 @@ class _HomePageState extends ConsumerState<HomePage> {
           // Nearby Restaurants Horizontal List
           SliverToBoxAdapter(
             child: SizedBox(
-              height: 280,
+              height: 260,
               child: ListView.builder(
                 scrollDirection: Axis.horizontal,
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 itemCount: nearbyRestaurants.length,
                 itemBuilder: (context, index) {
                   final restaurant = nearbyRestaurants[index];
-                  return Container(
+                  return SizedBox(
                     width: 280,
-                    margin: const EdgeInsets.only(right: 16),
-                    child: RestaurantCard(restaurant: restaurant),
+                    height: 280, // Add explicit height constraint
+                    child: Padding(
+                      padding: const EdgeInsets.only(right: 16),
+                      child: RestaurantCard(
+                        restaurant: restaurant,
+                        maxHeight: 280, // NEW
+                        adaptive: true, // NEW
+                      ),
+                    ),
                   );
                 },
               ),
@@ -240,9 +204,9 @@ class _HomePageState extends ConsumerState<HomePage> {
       child: Container(
         height: 80,
         decoration: BoxDecoration(
-          color: color.withOpacity(0.1),
+          color: color.withValues(alpha: 0.1),
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: color.withOpacity(0.3), width: 1),
+          border: Border.all(color: color.withValues(alpha: 0.3), width: 1),
         ),
         child: Material(
           color: Colors.transparent,
@@ -282,10 +246,10 @@ class _HomePageState extends ConsumerState<HomePage> {
           child: Container(
             height: 80,
             decoration: BoxDecoration(
-              color: Colors.green.withOpacity(0.1),
+              color: Colors.green.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
-                color: Colors.green.withOpacity(0.3),
+                color: Colors.green.withValues(alpha: 0.3),
                 width: 1,
               ),
             ),

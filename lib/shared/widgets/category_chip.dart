@@ -19,7 +19,9 @@ class CategoryChip extends StatelessWidget {
       selected: isSelected,
       onSelected: (_) => onTap?.call(),
       backgroundColor: Theme.of(context).colorScheme.surface,
-      selectedColor: Theme.of(context).colorScheme.primary.withOpacity(0.15),
+      selectedColor: Theme.of(
+        context,
+      ).colorScheme.primary.withValues(alpha: 0.15),
       checkmarkColor: Theme.of(context).colorScheme.primary,
       labelStyle: TextStyle(
         color:
@@ -32,7 +34,7 @@ class CategoryChip extends StatelessWidget {
         color:
             isSelected
                 ? Theme.of(context).colorScheme.primary
-                : Theme.of(context).colorScheme.outline.withOpacity(0.5),
+                : Theme.of(context).colorScheme.outline.withValues(alpha: 0.5),
         width: 1,
       ),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),

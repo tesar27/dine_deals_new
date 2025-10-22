@@ -4,25 +4,38 @@ import 'package:go_router/go_router.dart';
 import '../../core/models/restaurant_model.dart';
 import '../../core/constants/app_constants.dart';
 
+// ...existing code...
 class RestaurantCard extends StatelessWidget {
   final Restaurant restaurant;
   final VoidCallback? onTap;
 
-  const RestaurantCard({super.key, required this.restaurant, this.onTap});
+  // NEW: adaptive sizing
+  final double? maxHeight;
+  final bool adaptive;
+
+  const RestaurantCard({
+    super.key,
+    required this.restaurant,
+    this.onTap,
+    this.maxHeight, // NEW
+    this.adaptive = false, // NEW
+  });
 
   @override
   Widget build(BuildContext context) {
-    return Card(
+    final bool isCompact = adaptive && maxHeight != null && maxHeight! <= 300;
+
+    final double imageHeight = isCompact ? 140 : 200;
+    final EdgeInsets contentPadding = EdgeInsets.all(isCompact ? 12 : 16);
+
+    final card = Card(
+      clipBehavior: Clip.antiAlias, // ensure clipping
       elevation: 2,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AppConstants.borderRadius),
       ),
       child: InkWell(
-        onTap:
-            onTap ??
-            () {
-              context.push('/restaurant/${restaurant.id}');
-            },
+        onTap: onTap ?? () => context.push('/restaurant/${restaurant.id}'),
         borderRadius: BorderRadius.circular(AppConstants.borderRadius),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -36,12 +49,12 @@ class RestaurantCard extends StatelessWidget {
                   ),
                   child: CachedNetworkImage(
                     imageUrl: restaurant.imageUrl,
-                    height: 200,
+                    height: imageHeight,
                     width: double.infinity,
                     fit: BoxFit.cover,
                     placeholder:
                         (context, url) => Container(
-                          height: 200,
+                          height: imageHeight,
                           color: Colors.grey[300],
                           child: const Center(
                             child: CircularProgressIndicator(),
@@ -49,14 +62,12 @@ class RestaurantCard extends StatelessWidget {
                         ),
                     errorWidget:
                         (context, url, error) => Container(
-                          height: 200,
+                          height: imageHeight,
                           color: Colors.grey[300],
                           child: const Icon(Icons.error),
                         ),
                   ),
                 ),
-
-                // Promotion Badge
                 if (restaurant.isPromoted && restaurant.promoText != null)
                   Positioned(
                     top: 12,
@@ -79,8 +90,6 @@ class RestaurantCard extends StatelessWidget {
                       ),
                     ),
                   ),
-
-                // Delivery Time Badge  
                 Positioned(
                   top: 12,
                   right: 12,
@@ -90,9 +99,10 @@ class RestaurantCard extends StatelessWidget {
                       vertical: 4,
                     ),
                     decoration: BoxDecoration(
-                      color: restaurant.isCurrentlyOpen 
-                        ? Colors.black.withOpacity(0.7)
-                        : Colors.red.withOpacity(0.8),
+                      color:
+                          restaurant.isCurrentlyOpen
+                              ? Colors.black.withValues(alpha: 0.7)
+                              : Colors.red.withValues(alpha: 0.8),
                       borderRadius: BorderRadius.circular(6),
                     ),
                     child: Text(
@@ -109,7 +119,7 @@ class RestaurantCard extends StatelessWidget {
 
             // Restaurant Info
             Padding(
-              padding: const EdgeInsets.all(16),
+              padding: contentPadding,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -143,7 +153,7 @@ class RestaurantCard extends StatelessWidget {
                             ).textTheme.labelSmall?.copyWith(
                               color: Theme.of(
                                 context,
-                              ).colorScheme.onSurface.withOpacity(0.6),
+                              ).colorScheme.onSurface.withValues(alpha: 0.6),
                             ),
                           ),
                         ],
@@ -157,7 +167,6 @@ class RestaurantCard extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      // Category
                       Text(
                         restaurant.category,
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
@@ -165,18 +174,24 @@ class RestaurantCard extends StatelessWidget {
                           fontWeight: FontWeight.w500,
                         ),
                       ),
-                      
-                      // Open/Closed Status
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 2,
+                        ),
                         decoration: BoxDecoration(
-                          color: restaurant.statusColor.withOpacity(0.1),
+                          color: restaurant.statusColor.withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: restaurant.statusColor, width: 1),
+                          border: Border.all(
+                            color: restaurant.statusColor,
+                            width: 1,
+                          ),
                         ),
                         child: Text(
                           restaurant.statusText,
-                          style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                          style: Theme.of(
+                            context,
+                          ).textTheme.labelSmall?.copyWith(
                             color: restaurant.statusColor,
                             fontWeight: FontWeight.w600,
                           ),
@@ -185,69 +200,73 @@ class RestaurantCard extends StatelessWidget {
                     ],
                   ),
 
-                  const SizedBox(height: 8),
-
-                  // Description
-                  Text(
-                    restaurant.description,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: Theme.of(
-                        context,
-                      ).colorScheme.onSurface.withOpacity(0.7),
+                  if (!isCompact) ...[
+                    const SizedBox(height: 8),
+                    // Description
+                    Text(
+                      restaurant.description,
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: Theme.of(
+                          context,
+                        ).colorScheme.onSurface.withValues(alpha: 0.7),
+                      ),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
                     ),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                  ),
+                    const SizedBox(height: 12),
 
-                  const SizedBox(height: 12),
-
-                  // Delivery Info
-                  Row(
-                    children: [
-                      Icon(
-                        Icons.delivery_dining,
-                        size: 16,
-                        color: Theme.of(
-                          context,
-                        ).colorScheme.onSurface.withOpacity(0.6),
-                      ),
-                      const SizedBox(width: 4),
-                      Text(
-                        'CHF ${restaurant.deliveryFee.toStringAsFixed(2)}',
-                        style: Theme.of(context).textTheme.labelMedium,
-                      ),
-                      const SizedBox(width: 16),
-                      Icon(
-                        Icons.shopping_cart,
-                        size: 16,
-                        color: Theme.of(
-                          context,
-                        ).colorScheme.onSurface.withOpacity(0.6),
-                      ),
-                      const SizedBox(width: 4),
-                      Text(
-                        'Min CHF ${restaurant.minimumOrder.toStringAsFixed(2)}',
-                        style: Theme.of(context).textTheme.labelMedium,
-                      ),
-                      const Spacer(),
-                      Container(
-                        width: 8,
-                        height: 8,
-                        decoration: BoxDecoration(
-                          color: restaurant.isOpen ? Colors.green : Colors.red,
-                          shape: BoxShape.circle,
+                    // Delivery Info
+                    Row(
+                      children: [
+                        Icon(
+                          Icons.delivery_dining,
+                          size: 16,
+                          color: Theme.of(
+                            context,
+                          ).colorScheme.onSurface.withValues(alpha: 0.6),
                         ),
-                      ),
-                      const SizedBox(width: 4),
-                      Text(
-                        restaurant.isOpen ? 'Open' : 'Closed',
-                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                          color: restaurant.isOpen ? Colors.green : Colors.red,
-                          fontWeight: FontWeight.w500,
+                        const SizedBox(width: 4),
+                        Text(
+                          'CHF ${restaurant.deliveryFee.toStringAsFixed(2)}',
+                          style: Theme.of(context).textTheme.labelMedium,
                         ),
-                      ),
-                    ],
-                  ),
+                        const SizedBox(width: 16),
+                        Icon(
+                          Icons.shopping_cart,
+                          size: 16,
+                          color: Theme.of(
+                            context,
+                          ).colorScheme.onSurface.withValues(alpha: 0.6),
+                        ),
+                        const SizedBox(width: 4),
+                        Text(
+                          'Min CHF ${restaurant.minimumOrder.toStringAsFixed(2)}',
+                          style: Theme.of(context).textTheme.labelMedium,
+                        ),
+                        const Spacer(),
+                        Container(
+                          width: 8,
+                          height: 8,
+                          decoration: BoxDecoration(
+                            color:
+                                restaurant.isOpen ? Colors.green : Colors.red,
+                            shape: BoxShape.circle,
+                          ),
+                        ),
+                        const SizedBox(width: 4),
+                        Text(
+                          restaurant.isOpen ? 'Open' : 'Closed',
+                          style: Theme.of(
+                            context,
+                          ).textTheme.labelSmall?.copyWith(
+                            color:
+                                restaurant.isOpen ? Colors.green : Colors.red,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
                 ],
               ),
             ),
@@ -255,5 +274,10 @@ class RestaurantCard extends StatelessWidget {
         ),
       ),
     );
+
+    if (maxHeight != null) {
+      return SizedBox(height: maxHeight, child: card);
+    }
+    return card;
   }
 }

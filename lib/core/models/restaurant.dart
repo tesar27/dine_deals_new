@@ -83,28 +83,36 @@ class Restaurant {
     if (openingHours == null || openingHours!.isEmpty) {
       return true; // Assume open if no hours specified
     }
-    
+
     final now = DateTime.now();
     final dayOfWeek = _getDayOfWeek(now.weekday);
-    
+
     final todayHours = openingHours!.firstWhere(
       (hours) => hours.dayOfWeek.toLowerCase() == dayOfWeek,
       orElse: () => const OpeningHours(dayOfWeek: '', isClosed: true),
     );
-    
+
     return todayHours.isOpenAt(now);
   }
 
   String _getDayOfWeek(int weekday) {
     switch (weekday) {
-      case 1: return 'monday';
-      case 2: return 'tuesday';
-      case 3: return 'wednesday';
-      case 4: return 'thursday';
-      case 5: return 'friday';
-      case 6: return 'saturday';
-      case 7: return 'sunday';
-      default: return 'monday';
+      case 1:
+        return 'monday';
+      case 2:
+        return 'tuesday';
+      case 3:
+        return 'wednesday';
+      case 4:
+        return 'thursday';
+      case 5:
+        return 'friday';
+      case 6:
+        return 'saturday';
+      case 7:
+        return 'sunday';
+      default:
+        return 'monday';
     }
   }
 }

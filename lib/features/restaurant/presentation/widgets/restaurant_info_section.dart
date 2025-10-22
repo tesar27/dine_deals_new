@@ -16,7 +16,7 @@ class RestaurantInfoSection extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.08),
+            color: Colors.black.withValues(alpha: 0.08),
             blurRadius: 20,
             offset: const Offset(0, 4),
           ),
@@ -179,7 +179,7 @@ class RestaurantInfoSection extends StatelessWidget {
               const SizedBox(width: 12),
 
               // Heart button
-              Container(
+              SizedBox(
                 width: 48,
                 height: 48,
                 child: OutlinedButton(

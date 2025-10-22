@@ -41,12 +41,12 @@ extension RestaurantStatus on Restaurant {
   bool get isCurrentlyOpen {
     final now = DateTime.now();
     final hour = now.hour;
-    
+
     // Simple logic: most restaurants are closed from 2 AM to 6 AM
     if (hour >= 2 && hour < 6) {
       return false;
     }
-    
+
     // Different categories have different typical hours
     switch (category.toLowerCase()) {
       case 'cafe':
@@ -69,7 +69,7 @@ extension RestaurantStatus on Restaurant {
     } else {
       final now = DateTime.now();
       final hour = now.hour;
-      
+
       if (hour >= 2 && hour < 6) {
         return 'Closed';
       } else if (hour < 8) {
@@ -94,30 +94,30 @@ extension RestaurantStatus on Restaurant {
     // In a real app, this would use actual user location for distance calculation
     final now = DateTime.now();
     final hour = now.hour;
-    
+
     // Base time varies by category
     int baseTime = _getCategoryBaseTime(category);
-    
+
     // Peak hour adjustment
     double peakMultiplier = 1.0;
     if ((hour >= 11 && hour <= 14) || (hour >= 18 && hour <= 21)) {
       peakMultiplier = 1.3; // 30% longer during peak hours
     }
-    
+
     // Rating-based adjustment (popular restaurants might be busier)
     double ratingMultiplier = rating >= 4.5 ? 1.2 : 1.0;
-    
+
     // Calculate final time
     int finalTime = (baseTime * peakMultiplier * ratingMultiplier).round();
-    
+
     // Create range
     int minTime = (finalTime * 0.9).round();
     int maxTime = (finalTime * 1.1).round();
-    
+
     // Ensure minimums
     minTime = minTime < 15 ? 15 : minTime;
     maxTime = maxTime < 20 ? 20 : maxTime;
-    
+
     return '$minTime-$maxTime min';
   }
 

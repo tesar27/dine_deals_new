@@ -28,55 +28,97 @@ class LocationService {
     return permission;
   }
 
-  /// Get current position
-  Future<Position?> getCurrentPosition() async {
-    // Check if location services are enabled
-    bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
-    if (!serviceEnabled) {
-      throw Exception('Location services are disabled');
-    }
-
-    // Check and request permission
-    LocationPermission permission = await checkPermission();
-
-    if (permission == LocationPermission.denied) {
-      permission = await requestPermission();
-      if (permission == LocationPermission.denied) {
-        throw Exception('Location permissions are denied');
-      }
-    }
-
-    if (permission == LocationPermission.deniedForever) {
-      throw Exception('Location permissions are permanently denied');
-    }
-
-    // Get position
+  // ...existing code...
+  /// Get current position - improved with timeout, retries and fallback
+  Future<Position> getCurrentPosition() async {
+    // Try to get a fresh GPS fix with timeout, then fallback to last known
     try {
-      return await Geolocator.getCurrentPosition(
-        desiredAccuracy: LocationAccuracy.high,
-        timeLimit: const Duration(seconds: 10),
+      final position = await Geolocator.getCurrentPosition(
+        locationSettings: const LocationSettings(
+          accuracy: LocationAccuracy.high,
+          // on Android you can also set forceAndroidLocationManager: true via getCurrentPosition params if needed
+        ),
+      ).timeout(const Duration(seconds: 15));
+
+      print(
+        'Current (fresh) position: ${position.latitude}, ${position.longitude}, accuracy: ${position.accuracy}',
       );
+      return position;
     } catch (e) {
-      throw Exception('Failed to get location: $e');
+      print('getCurrentPosition fresh failed: $e — trying last known position');
+      final last = await Geolocator.getLastKnownPosition();
+      if (last != null) {
+        print(
+          'Using lastKnownPosition: ${last.latitude}, ${last.longitude}, accuracy: ${last.accuracy}',
+        );
+        return last;
+      }
+      // rethrow so caller can handle (or keep returning a default if that's desired)
+      rethrow;
     }
   }
 
   /// Find the nearest city from user's current location
-  Future<City?> findNearestCity(CityRepository cityRepository) async {
+  Future<City?> findNearestCity(
+    CityRepository cityRepository, {
+    double maxDistanceKm = 50.0,
+  }) async {
     try {
       final position = await getCurrentPosition();
-      if (position == null) return null;
-
-      return await cityRepository.getNearestCity(
-        latitude: position.latitude,
-        longitude: position.longitude,
-        maxDistanceKm: 50.0, // 50km radius
+      print(
+        'Finding nearest city for position: ${position.latitude}, ${position.longitude}',
       );
+
+      // Use local calculation for reliability
+      final cities = await cityRepository.getCities();
+      if (cities.isEmpty) {
+        print('No cities available');
+        return null;
+      }
+
+      print('Calculating distances for ${cities.length} cities...');
+
+      City? nearest;
+      double? minDistance;
+
+      for (final city in cities) {
+        if (city.latitude != null && city.longitude != null) {
+          // Use Geolocator's distanceBetween for accurate calculation
+          final distanceMeters = Geolocator.distanceBetween(
+            position.latitude,
+            position.longitude,
+            city.latitude!,
+            city.longitude!,
+          );
+          final distanceKm = distanceMeters / 1000.0;
+
+          print(
+            'City "${city.name}" at (${city.latitude}, ${city.longitude}): ${distanceKm.toStringAsFixed(2)} km',
+          );
+
+          if (distanceKm <= maxDistanceKm &&
+              (minDistance == null || distanceKm < minDistance)) {
+            minDistance = distanceKm;
+            nearest = city;
+          }
+        }
+      }
+
+      if (nearest != null) {
+        print(
+          '✓ Nearest city: ${nearest.name} at ${minDistance!.toStringAsFixed(2)} km',
+        );
+      } else {
+        print('✗ No city found within $maxDistanceKm km radius');
+      }
+
+      return nearest;
     } catch (e) {
       print('Error finding nearest city: $e');
       return null;
     }
   }
+  // ...existing code...
 
   /// Check if user is within any city's boundaries (rough check)
   Future<bool> isUserInKnownCity(CityRepository cityRepository) async {

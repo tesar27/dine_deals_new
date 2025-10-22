@@ -41,12 +41,12 @@ class OpeningHours {
     // Handle cases where closing time is after midnight
     if (close.totalMinutes < open.totalMinutes) {
       // Restaurant closes after midnight
-      return now.totalMinutes >= open.totalMinutes || 
-             now.totalMinutes < close.totalMinutes;
+      return now.totalMinutes >= open.totalMinutes ||
+          now.totalMinutes < close.totalMinutes;
     } else {
       // Normal hours within same day
-      return now.totalMinutes >= open.totalMinutes && 
-             now.totalMinutes < close.totalMinutes;
+      return now.totalMinutes >= open.totalMinutes &&
+          now.totalMinutes < close.totalMinutes;
     }
   }
 }
@@ -77,5 +77,6 @@ class SimpleTime {
   int get totalMinutes => hour * 60 + minute;
 
   @override
-  String toString() => '${hour.toString().padLeft(2, '0')}:${minute.toString().padLeft(2, '0')}';
+  String toString() =>
+      '${hour.toString().padLeft(2, '0')}:${minute.toString().padLeft(2, '0')}';
 }
